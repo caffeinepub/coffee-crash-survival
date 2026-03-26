@@ -1,0 +1,384 @@
+@import url("https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Press+Start+2P&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0rem;
+
+    /* Matrix terminal dark theme */
+    --background: 0.06 0 0;
+    --foreground: 0.87 0.2 142;
+    --card: 0.09 0.01 142;
+    --card-foreground: 0.87 0.2 142;
+    --popover: 0.09 0.01 142;
+    --popover-foreground: 0.87 0.2 142;
+    --primary: 0.87 0.2 142;
+    --primary-foreground: 0.06 0 0;
+    --secondary: 0.12 0.02 142;
+    --secondary-foreground: 0.87 0.2 142;
+    --muted: 0.12 0.02 142;
+    --muted-foreground: 0.5 0.1 142;
+    --accent: 0.7 0.2 142;
+    --accent-foreground: 0.06 0 0;
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.3 0.1 142;
+    --input: 0.12 0.02 142;
+    --ring: 0.87 0.2 142;
+    --chart-1: 0.87 0.2 142;
+    --chart-2: 0.7 0.18 55;
+    --chart-3: 0.55 0.22 27;
+    --chart-4: 0.65 0.15 200;
+    --chart-5: 0.75 0.2 80;
+    --sidebar: 0.09 0.01 142;
+    --sidebar-foreground: 0.87 0.2 142;
+    --sidebar-primary: 0.87 0.2 142;
+    --sidebar-primary-foreground: 0.06 0 0;
+    --sidebar-accent: 0.12 0.02 142;
+    --sidebar-accent-foreground: 0.87 0.2 142;
+    --sidebar-border: 0.3 0.1 142;
+    --sidebar-ring: 0.87 0.2 142;
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #000;
+    color: #00ff41;
+    font-family: "Share Tech Mono", "Courier New", monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: default;
+    user-select: none;
+  }
+}
+
+/* CRT scanline overlay */
+.scanlines::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Flicker animation for CRT */
+@keyframes crt-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  93% {
+    opacity: 0.85;
+  }
+  94% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.9;
+  }
+  97% {
+    opacity: 1;
+  }
+}
+
+.crt-flicker {
+  animation: crt-flicker 8s infinite;
+}
+
+/* Screen flicker for critical energy */
+@keyframes screen-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+  55% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.85;
+  }
+}
+
+.critical-flicker {
+  animation: screen-flicker 0.5s infinite;
+}
+
+/* Green glow */
+.glow-green {
+  box-shadow: 0 0 8px #00ff41, 0 0 16px rgba(0, 255, 65, 0.3);
+}
+
+.text-glow-green {
+  text-shadow: 0 0 8px #00ff41, 0 0 16px rgba(0, 255, 65, 0.4);
+}
+
+/* Orange glow for warning */
+.glow-orange {
+  box-shadow: 0 0 8px #ff6b35, 0 0 16px rgba(255, 107, 53, 0.3);
+}
+
+/* Red glow for critical */
+.glow-red {
+  box-shadow: 0 0 8px #ff0040, 0 0 20px rgba(255, 0, 64, 0.4);
+  animation: pulse-red 0.8s ease-in-out infinite;
+}
+
+@keyframes pulse-red {
+  0%,
+  100% {
+    box-shadow: 0 0 8px #ff0040, 0 0 20px rgba(255, 0, 64, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 16px #ff0040, 0 0 40px rgba(255, 0, 64, 0.7);
+  }
+}
+
+/* Terminal border style */
+.terminal-border {
+  border: 1px solid #00ff41;
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.2), inset 0 0 8px
+    rgba(0, 255, 65, 0.05);
+}
+
+.terminal-border-orange {
+  border: 1px solid #ff6b35;
+  box-shadow: 0 0 8px rgba(255, 107, 53, 0.2), inset 0 0 8px
+    rgba(255, 107, 53, 0.05);
+}
+
+.terminal-border-red {
+  border: 1px solid #ff0040;
+  box-shadow: 0 0 8px rgba(255, 0, 64, 0.2), inset 0 0 8px
+    rgba(255, 0, 64, 0.05);
+}
+
+/* Blink cursor */
+@keyframes cursor-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  display: inline-block;
+  width: 10px;
+  height: 1.2em;
+  background: #00ff41;
+  animation: cursor-blink 1s step-end infinite;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+}
+
+/* Blink text */
+@keyframes blink-text {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.blink-text {
+  animation: blink-text 0.7s ease-in-out infinite;
+}
+
+/* Bug crawl */
+@keyframes bug-crawl-lr {
+  from {
+    transform: translateX(0) scaleX(1);
+  }
+  to {
+    transform: translateX(300px) scaleX(1);
+  }
+}
+@keyframes bug-crawl-rl {
+  from {
+    transform: translateX(0) scaleX(-1);
+  }
+  to {
+    transform: translateX(-300px) scaleX(-1);
+  }
+}
+
+/* Slap effect */
+@keyframes slap-effect {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.slap-effect {
+  animation: slap-effect 0.4s ease-out forwards;
+}
+
+/* Pour animation */
+@keyframes drip {
+  0% {
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    height: 60px;
+    opacity: 0.6;
+  }
+}
+
+.coffee-drip {
+  animation: drip 0.3s ease-out forwards;
+}
+
+/* Key highlight pulse */
+@keyframes key-pulse {
+  0%,
+  100% {
+    background: rgba(0, 255, 65, 0.15);
+    box-shadow: 0 0 12px rgba(0, 255, 65, 0.4);
+  }
+  50% {
+    background: rgba(0, 255, 65, 0.3);
+    box-shadow: 0 0 24px rgba(0, 255, 65, 0.8);
+  }
+}
+
+.key-active {
+  animation: key-pulse 0.5s ease-in-out infinite;
+  border-color: #00ff41 !important;
+  color: #00ff41 !important;
+}
+
+/* Win animation */
+@keyframes win-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+.win-pulse {
+  animation: win-pulse 0.6s ease-in-out infinite;
+}
+
+/* Pixel font for headers */
+.font-pixel {
+  font-family: "Press Start 2P", monospace;
+}
+
+/* Jitter for overdose */
+@keyframes jitter {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  15% {
+    transform: translate(-3px, -2px) rotate(-1deg);
+  }
+  30% {
+    transform: translate(3px, 1px) rotate(1deg);
+  }
+  45% {
+    transform: translate(-2px, 3px) rotate(-0.5deg);
+  }
+  60% {
+    transform: translate(4px, -2px) rotate(0.5deg);
+  }
+  75% {
+    transform: translate(-3px, 2px) rotate(-1deg);
+  }
+  90% {
+    transform: translate(2px, -3px) rotate(1deg);
+  }
+}
+.jitter {
+  animation: jitter 0.12s infinite;
+}
+
+/* Bug squash animation */
+@keyframes squash {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(1.8) rotate(45deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(0) rotate(180deg);
+    opacity: 0;
+  }
+}
+.bug-squash {
+  animation: squash 0.3s ease-out forwards;
+}
+
+/* Slide in from top */
+@keyframes slide-in-top {
+  from {
+    transform: translateY(-30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.slide-in-top {
+  animation: slide-in-top 0.3s ease-out forwards;
+}
+
+/* Progress bar fill animation */
+@keyframes bar-fill {
+  from {
+    width: 0%;
+  }
+}
+.animate-bar-fill {
+  animation: bar-fill 0.3s ease-out;
+}
